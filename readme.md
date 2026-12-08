@@ -1,5 +1,7 @@
 # Loss and internal structure rank degradations differently
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24987763.svg)](https://doi.org/10.5281/zenodo.24987763)
+
 Code, results and paper for *"Loss and internal structure rank degradations differently: an input/output inversion
 in a small language model"* (Ivan Romero Castella, 2026).
 
@@ -176,6 +178,7 @@ that appear most often:
             an input/output inversion in a small language model},
   author = {Romero Castella, Ivan},
   year   = {2026},
+  doi    = {10.5281/zenodo.24987763},
   howpublished = {\url{https://github.com/IvanRomeroCastella/loss-structure-inversion}}
 }
 ```

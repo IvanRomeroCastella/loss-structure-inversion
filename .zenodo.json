@@ -1,0 +1,27 @@
+{
+  "title": "Loss and internal structure rank degradations differently: an input/output inversion in a small language model",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Romero Castella, Ivan",
+      "orcid": "0009-0003-4418-8949",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>The loss of a language model is routinely used to judge how much an intervention harmed it, which assumes that the loss ranks harm and does not merely detect it. We test that assumption. We train an 82M-parameter model under eight controlled degradations of one recipe, three seeds each, and measure for every model its loss cost and the damage to the structure of its word representations, both against seed-to-seed variation. The loss detects every degradation but does not rank them as the structure does. Degrading the output embedding table costs more loss than degrading the input table (+0.53 against +0.36 bits per character) yet damages its table far less (0.29 against 0.82 on a scale from seed-to-seed variation to an untrained model), in every pair of seeds; in the hidden layers the inversion holds under three similarity measures. The disagreement lives inside the network: it is largest in early layers and flattens with depth, and it reaches neither the structure of the output distribution nor free generation, which follows the loss. We also report which of our earlier observations did not survive calibration.</p><p>This record archives the code, results and paper (paper/paper.pdf). Code: MIT. Paper and results: CC BY 4.0 (FineWeb-Edu text and derived assets remain under ODC-By 1.0).</p>",
+  "license": "MIT",
+  "keywords": [
+    "language models",
+    "representation similarity",
+    "loss",
+    "embeddings",
+    "interpretability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/IvanRomeroCastella/loss-structure-inversion",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

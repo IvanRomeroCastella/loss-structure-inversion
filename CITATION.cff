@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Loss and internal structure rank degradations differently: an input/output inversion in a small language model"
+type: software
+authors:
+  - family-names: "Romero Castella"
+    given-names: "Ivan"
+    orcid: "https://orcid.org/0009-0003-4418-8949"
+    affiliation: "Independent researcher"
+doi: "10.5281/zenodo.24987763"
+version: "1.0"
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/IvanRomeroCastella/loss-structure-inversion"
