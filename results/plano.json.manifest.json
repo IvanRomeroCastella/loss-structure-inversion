@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "artefacto": "plano.json",
+  "generado_por": "plano.py",
+  "fecha_utc": "2026-12-07T18:35:28.419187+00:00",
+  "comando": [
+    "src/plano.py"
+  ],
+  "comando_str": "src/plano.py",
+  "params": {
+    "cache": "<repo>/cache"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "eb3ebbb9bce896842f27e4b1ac4b242f33d96fda1cc992b38397a30f6f47d070",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 46652
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "artefacto": "zonas_media.json",
+  "generado_por": "zonas.py",
+  "fecha_utc": "2026-12-03T21:21:21.316891+00:00",
+  "comando": [
+    "src/zonas.py",
+    "--curvas",
+    "results/curvas_forward_media.json",
+    "--salida",
+    "results/zonas_media.json"
+  ],
+  "comando_str": "src/zonas.py --curvas results/curvas_forward_media.json --salida results/zonas_media.json",
+  "params": {
+    "curvas": "curvas_forward_media.json"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "1f991b2d8577fcee55feed1d26f2c11d7ad3b5047103fb0b766adfc50685bef5",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 5104
+}

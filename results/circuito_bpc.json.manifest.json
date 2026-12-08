@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "artefacto": "circuito_bpc.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-03T21:20:41.047089+00:00",
+  "comando": [
+    "src/circuito.py",
+    "--gpu",
+    "--puntuar",
+    "--resumir"
+  ],
+  "comando_str": "src/circuito.py --gpu --puntuar --resumir",
+  "params": {
+    "N_GEN": 1000,
+    "VENTANA": 200,
+    "CTX": 512
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "8c62a9e153bf14e050394761f77bba8b85288b5a61082767a2d97b11e4ac222a",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 2010301
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "artefacto": "robustez.json",
+  "generado_por": "robustez.py",
+  "fecha_utc": "2026-12-07T18:40:28.112970+00:00",
+  "comando": [
+    "src/robustez.py"
+  ],
+  "comando_str": "src/robustez.py",
+  "params": {
+    "nota": "robustness check run after the main results",
+    "cache": "<repo>/cache",
+    "planos": [
+      "forward_cka",
+      "forward_std"
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "1bf2ec3ce9fb5afff92ea72c6c38a22504b009a8e2d614b4552db508768986b7",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 24497
+}

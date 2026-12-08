@@ -1,0 +1,26 @@
+{
+ "texto_s42.jsonl": {
+  "sha256": "764f71884d8c62d3889413e45eea83c414151306225d5eaf68f81d83f4710fc2",
+  "bytes": 482373448,
+  "n_docs": 100000,
+  "shuffle_seed": 42
+ },
+ "texto_s43.jsonl": {
+  "sha256": "1ed60c3d2cdcd2d03be217b7d46b11c11f46eb98725336bdc6d456adda0bab83",
+  "bytes": 490714885,
+  "n_docs": 100000,
+  "shuffle_seed": 43
+ },
+ "texto_s44.jsonl": {
+  "sha256": "39d22715f2aab680ec98c94bcb3183d35c9ab3977ec27b604962b4706a50269f",
+  "bytes": 492406931,
+  "n_docs": 100000,
+  "shuffle_seed": 44
+ },
+ "texto_val.jsonl": {
+  "sha256": "c5f68164ec93a019c479d7392d1a1a3acd9f72e6c2ac6f3e7bb66835c8100275",
+  "bytes": 9528045,
+  "n_docs": 2000,
+  "shuffle_seed": 999
+ }
+}

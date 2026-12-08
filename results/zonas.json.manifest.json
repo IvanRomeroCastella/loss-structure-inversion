@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "artefacto": "zonas.json",
+  "generado_por": "zonas.py",
+  "fecha_utc": "2026-12-03T21:21:20.973802+00:00",
+  "comando": [
+    "src/zonas.py"
+  ],
+  "comando_str": "src/zonas.py",
+  "params": {
+    "curvas": "curvas_forward.json"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "036191248b9a6b631ad3a920feaa8d30375cb7c8c9e928479b1840f2c74358dd",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 5102
+}

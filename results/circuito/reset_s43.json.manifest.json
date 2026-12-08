@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "reset_s43.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:35:05.309745Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "reset_s43",
+    "modelo_fuente": "<repo>/runs/reset_s43/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "2a7ae83c6d38a5d91bbac2fe803920f914025b17d8f823d0a0f7bc1fb8cad69f",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 259319
+}

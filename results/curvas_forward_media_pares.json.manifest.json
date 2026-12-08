@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "artefacto": "curvas_forward_media_pares.json",
+  "generado_por": "curvas.py",
+  "fecha_utc": "2026-12-03T21:16:40.282939+00:00",
+  "comando": [
+    "src/curvas.py",
+    "--cache",
+    "cache_media",
+    "--salida",
+    "results/curvas_forward_media.json"
+  ],
+  "comando_str": "src/curvas.py --cache cache_media --salida results/curvas_forward_media.json",
+  "params": {
+    "cache": "cache_media"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "d2a8780bb1c402461c56a1d9254ff5084f5f875713f1017b31288714e9507f15",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 11683
+}

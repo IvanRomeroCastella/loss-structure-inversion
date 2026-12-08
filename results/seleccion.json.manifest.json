@@ -1,0 +1,34 @@
+{
+  "manifest_version": 1,
+  "artefacto": "seleccion.json",
+  "generado_por": "seleccion.py",
+  "fecha_utc": "2026-12-03T21:13:32.272807+00:00",
+  "comando": [
+    "src/seleccion.py"
+  ],
+  "comando_str": "src/seleccion.py",
+  "params": {
+    "k": 10,
+    "n_anclas": 400,
+    "n_anclas_colapso": 200
+  },
+  "fuentes": [
+    {
+      "ruta_pedida": "<repo>/corpus/texto_val.jsonl",
+      "ruta_efectiva": "<repo>/corpus/texto_val.jsonl",
+      "es_carpeta": false,
+      "patron": null,
+      "n_archivos": 1,
+      "archivos": [
+        "texto_val.jsonl"
+      ],
+      "size_total_bytes": 9528045,
+      "firma_hash": "ee69336d6d2557e66431e9684fe1e3dd12b69f51e222a8a02160ea9299886db8",
+      "fallback_usado": false
+    }
+  ],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "2c69279f1459aa249064ec3d5d5a7cbff01bf8a1f473779c0f80c116c2b6ad46",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 2024380
+}

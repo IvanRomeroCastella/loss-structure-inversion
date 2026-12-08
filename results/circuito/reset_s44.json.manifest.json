@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "reset_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T19:01:06.833221Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "reset_s44",
+    "modelo_fuente": "<repo>/runs/reset_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "96857cbac514c617b6efe52ba6ed74b0adfbd46d543bf4680e254fd25df76b3b",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 259216
+}

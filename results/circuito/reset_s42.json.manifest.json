@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "reset_s42.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:09:24.375187Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "reset_s42",
+    "modelo_fuente": "<repo>/runs/reset_s42/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "8fa70e2e2fa35a9226581e89c07b9d02f59d0c0c42c082dccf291c3853102a9c",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 259375
+}

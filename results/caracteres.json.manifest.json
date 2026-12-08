@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "artefacto": "caracteres.json",
+  "generado_por": "caracteres.py",
+  "fecha_utc": "2026-12-07T18:03:38.694035+00:00",
+  "comando": [
+    "src/caracteres.py"
+  ],
+  "comando_str": "src/caracteres.py",
+  "params": {
+    "pasos": 30000,
+    "lote": 16,
+    "contexto": 512
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "b91654cb724d7d60266b467b1591d602c719c5b00ce584f4498ae041cc295693",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 2222
+}

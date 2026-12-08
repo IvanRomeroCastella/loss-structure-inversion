@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "artefacto": "curvas_forward.json",
+  "generado_por": "curvas.py",
+  "fecha_utc": "2026-12-03T21:14:54.630475+00:00",
+  "comando": [
+    "src/curvas.py"
+  ],
+  "comando_str": "src/curvas.py",
+  "params": {
+    "cache": "<repo>/cache"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "86e348aaf32bd529db6d922c0bd7b5a781322792ba5b0ea5390c4d1b3e48100d",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 1949
+}

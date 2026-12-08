@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "alpha05_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:50:39.016597Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "alpha05_s44",
+    "modelo_fuente": "<repo>/runs/alpha05_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "ca3b4dbef2cc0edf9d69c8b11543420cc922905e881958edd3793b3313fd5805",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260261
+}

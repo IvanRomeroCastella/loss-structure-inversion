@@ -1,0 +1,58 @@
+{
+ "frecuencias_s0": [
+  17,
+  38,
+  49
+ ],
+ "A1_grok_vs_su_reloj": 0.9709014381183884,
+ "A2_grok_vs_recta": -0.05403862521838777,
+ "A3_virgen_vs_reloj": 0.009199751574406098,
+ "A4_memorizando_vs_reloj": 0.12176780606991422,
+ "A5_piso_permutado": -0.006327575725426562,
+ "B1_bloque2_suma_vs_reloj_suma": 0.9042354835739865,
+ "B2_bloque1_b_vs_reloj_b": 0.8976320054023904,
+ "B3_bloque2_a_vs_reloj_a": 0.5503177114350722,
+ "C1_grok_js_vs_verdad": 0.9999885460835689,
+ "C2_memorizando_js_vs_verdad": 0.0836192633085278,
+ "frecuencias_por_semilla": {
+  "0": [
+   38,
+   49,
+   17
+  ],
+  "1": [
+   44,
+   23,
+   40
+  ],
+  "2": [
+   48,
+   27,
+   53
+  ]
+ },
+ "D1_tabla_entre_semillas": {
+  "0-1": 0.01330044335277826,
+  "0-2": -0.032770240742113904,
+  "1-2": 0.19382314384129934
+ },
+ "D2_js_entre_semillas": {
+  "0-1": 0.9946268538786984,
+  "0-2": 0.996323149058814,
+  "1-2": 0.9911869377669094
+ },
+ "predicciones": {
+  "A1_grok_vs_su_reloj": true,
+  "A2_grok_vs_recta": true,
+  "A3_virgen_vs_reloj": true,
+  "A4_memorizando_vs_reloj": true,
+  "A5_piso_permutado": true,
+  "B1_bloque2_suma_vs_reloj_suma": true,
+  "B2_bloque1_b_vs_reloj_b": true,
+  "B3_bloque2_a_vs_reloj_a": true,
+  "C1_grok_js_vs_verdad": true,
+  "C2_memorizando_js_vs_verdad": true,
+  "D1_tabla_entre_semillas": true,
+  "D2_js_entre_semillas": true
+ }
+}

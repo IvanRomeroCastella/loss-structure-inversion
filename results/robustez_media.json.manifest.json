@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "artefacto": "robustez_media.json",
+  "generado_por": "robustez.py",
+  "fecha_utc": "2026-12-07T18:44:16.505181+00:00",
+  "comando": [
+    "src/robustez.py",
+    "--cache",
+    "../cache_media",
+    "--planos",
+    "forward",
+    "forward_cka",
+    "--salida",
+    "../results/robustez_media.json"
+  ],
+  "comando_str": "src/robustez.py --cache ../cache_media --planos forward forward_cka --salida ../results/robustez_media.json",
+  "params": {
+    "nota": "robustness check run after the main results",
+    "cache": "../cache_media",
+    "planos": [
+      "forward",
+      "forward_cka"
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "b15185e052284e67bb70a75de872c2aa797b7a250ac83b0bf9420d1e91f83661",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 24515
+}

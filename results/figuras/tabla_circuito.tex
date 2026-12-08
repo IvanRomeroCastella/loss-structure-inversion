@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrr}
+\toprule
+condition & $\Delta$bpc (loss) & damage (layers 1--6) & $\Delta$bpc (generation) & real words \\
+\midrule
+output table (deg\_sal) & +0.528 & 0.25 & +1.01 & 0.85 \\
+input table (deg\_ent) & +0.364 & 0.81 & +0.53 & 0.90 \\
+trigrams, shifted & +0.197 & 0.63 & +0.47 & 0.94 \\
+trigrams, reset & +0.095 & 0.33 & +0.36 & 0.94 \\
+collapse (0.9) & +0.056 & 0.04 & +1.04 & 0.78 \\
+frozen random input & +0.030 & 0.33 & +0.02 & 0.96 \\
+input LR $\times$0.5 & +0.008 & 0.03 & +0.03 & 0.96 \\
+both frozen & $-$0.023 & 0.08 & $-$0.06 & 0.97 \\
+\midrule
+control & 0 & 0 & 0 & 0.96 \\
+seed noise & 0.0023 & -- & 0.029 & -- \\
+\bottomrule
+\end{tabular}

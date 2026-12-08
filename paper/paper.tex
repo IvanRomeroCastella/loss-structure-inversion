@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\pdfsuppressptexinfo=-1
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Loss and internal structure rank degradations differently: an input/output inversion in a small language model}, pdfauthor={Ivan Romero Castella}}
+\usepackage{caption}
+\usepackage[section]{placeins}
+
+\graphicspath{{../results/figuras/}}
+\newcommand{\degin}{\texttt{deg\_ent}}
+\newcommand{\degout}{\texttt{deg\_sal}}
+\newcommand{\bpc}{bits per character}
+
+\title{Loss and internal structure rank degradations differently:\\
+an input/output inversion in a small language model}
+\author{Ivan Romero Castella\\
+\small Independent researcher\\
+\small\texttt{ivanromerocastella@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The loss of a language model is routinely used to judge how much an intervention harmed it, which assumes that the
+loss ranks harm and does not merely detect it. We test that assumption. We train an 82M-parameter model under eight
+controlled degradations of one recipe, three seeds each, and measure for every model its loss cost and the damage to
+the structure of its word representations, both against seed-to-seed variation. The loss detects every degradation
+but does not rank them as the structure does. Degrading the output embedding table costs more loss than degrading
+the input table ($+0.53$ against $+0.36$ bits per character) yet damages its table far less ($0.29$ against $0.82$
+on a scale from seed-to-seed variation to an untrained model), in every pair of seeds; in the hidden layers the
+inversion holds under three similarity measures. The disagreement lives inside the network: it is largest in early layers and flattens with depth, and it
+reaches neither the structure of the output distribution nor free generation, which follows the loss. We also report which of our earlier observations did not survive calibration.
+\end{abstract}
+
+% ===================================================================================================================
+\section{Introduction}\label{sec:intro}
+
+When an intervention changes a language model (a cheaper number format, a smaller vocabulary, a frozen component),
+the first question is usually how much it cost, and the usual answer is the loss. A change that costs more loss is
+taken to have harmed the model more. That reading assumes the loss does more than detect harm: it assumes the loss
+also ranks it.
+
+It is well known that the behaviour of a network and its internal representations can come apart. Models with
+similar loss can differ inside \citep{brown2023dissimilarity}, measures of representational similarity can disagree
+with measures of function \citep{ding2021grounding,klabunde2025survey}, and in quantised models, matching the
+outputs of a teacher can hide a drift in the internal geometry \citep{tu2026beyond}. Those results say that the loss
+can miss damage. We ask a narrower question that they leave open: across a set of controlled degradations, does the
+loss \emph{order} them as their internal damage does?
+
+The question came from an observation in earlier exploratory work. A model trained on a heavily collapsed
+vocabulary barely moved its loss, and yet its generated text was broken. Similar mismatches seemed to appear in
+three other kinds of modified models. Those observations came from single seeds and uncalibrated measures, so we
+rebuilt them from scratch.
+
+We train an 82M-parameter language model under eight degradations, each changing one thing in a common recipe, with
+three seeds each. For every model we measure two quantities on calibrated scales: the loss cost against the control,
+in bits per character, and the damage to the structure of its word representations, placed between seed-to-seed
+variation (no damage) and an untrained model (total damage).
+
+The loss detects every degradation. It does not rank them as the structure does. The clearest case is a pair that
+applies the same intervention to the two ends of the network: degrading the output table costs more loss than
+degrading the input table ($+0.53$ against $+0.36$ bits per character) but damages its table far less ($0.29$
+against $0.82$), in every pair of seeds. The disagreement lives inside the network. It is largest in the early
+layers and flattens with depth, so that toward the output the network orders its damage as the loss does. It does
+not reach the structure of the output distribution, and it does not reach the text the model writes: one might
+expect free generation to follow the internal damage, but it follows the loss.
+
+Our contributions are:
+\begin{itemize}
+  \item a measurement of loss cost and structural damage on the same models, each against seed-to-seed noise,
+    across eight controlled degradations of one recipe (Sections~\ref{sec:setup} and~\ref{sec:sees});
+  \item a robust inversion between input-side and output-side degradation, which holds at the degraded tables
+    themselves, in the hidden layers, across three similarity measures and two readouts (Section~\ref{sec:inversion}).
+    To our knowledge, no earlier study degrades untied input and output tables separately and measures both loss
+    and representations;
+  \item a description of where the disagreement lives: inside, recovering with depth, and hidden from the output
+    distribution and from generation (Section~\ref{sec:where}). We also report what did not hold, including the
+    observation this work started from, which survives with a different explanation (Section~\ref{sec:nothold}).
+\end{itemize}
+
+The scope is deliberately small: one model size, one dataset, three seeds, and five conditions in the main family.
+We state what this setting supports and mark what it does not (Section~\ref{sec:limits}).
+% ===================================================================================================================
+
+% ===================================================================================================================
+\section{Setup}\label{sec:setup}
+
+\paragraph{Model and data.}
+All models share one recipe: a decoder-only transformer with 8 layers, width 768, 8 heads, a context of 512 tokens
+and \emph{untied} input and output tables (81.7M parameters with a 16k vocabulary), trained for 30{,}000 steps of
+$16 \times 512$ tokens with AdamW in full precision. Each seed trains on its own 100{,}000 documents of FineWeb-Edu
+\citep{penedo2024fineweb}, so the seed changes both the initialisation and the data. All models are evaluated on the
+same 2{,}000 held-out documents. There are three seeds per condition. Code, results and full details are at
+\url{https://github.com/IvanRomeroCastella/loss-structure-inversion}.
+
+\paragraph{Degradations.}
+Table~\ref{tab:conditions} lists the eight degradations. Each changes one thing in the control and is trained with
+the same recipe. Each also has an \emph{untrained twin}: the same initialisation and the same degradation, with no
+training. We use the twin as the point of total damage.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{L{2.5cm}L{3.0cm}L{8.6cm}}
+    \toprule
+    arm & condition & what changes \\
+    \midrule
+    resolution & input table (\degin) & the input table is trained with a 2-bit mantissa, re-truncated after every step \\
+               & output table (\degout) & the same, applied to the output table \\
+    identity   & collapse (0.9) & a random many-to-one merge of the vocabulary in the training text: about 60\% of
+                                  the token types are replaced by about 4{,}100 representatives \\
+    input table & input LR $\times 0.5$ & the learning rate of the input table is halved \\
+               & frozen random input & the input table stays at its random initialisation \citep{bochkov2025frozen} \\
+               & both frozen$^*$ & both tables are copied from the trained control and frozen \\
+    segmentation & trigrams, reset & 16k vocabulary of character trigrams; the grid restarts at every word \\
+               & trigrams, shifted & the same vocabulary, with the grid running freely across words \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Degradations.} One change each, one training recipe, three seeds. $^*$Illustration only: it
+  starts from the control's own trained tables, so it is excluded from the claims.}
+  \label{tab:conditions}
+\end{table}
+
+\paragraph{Loss.}
+We measure the loss in bits per character on the validation text, which makes it comparable across vocabularies,
+and report it as the difference from the control of the same seed. The three controls differ by at most
+$0.0023$ \bpc{}; this is the seed noise of the loss. For the collapse, the loss is computed only on the positions
+whose target token the collapse left untouched (neither merged nor made a representative), against the controls on
+the same positions.
+
+\paragraph{Structure.}
+We measure the structure of a model through the relations between words. The unit is a word type of the validation
+text that occurs at least ten times: 7{,}275 target words and 400 frequent anchor words. Each word is represented,
+at each layer, by the hidden state at its last token, averaged over its first ten occurrences with up to 1{,}000
+characters of preceding context. For each word we take its profile of Euclidean distances to the anchors. The
+similarity of two models is the Pearson correlation between a word's two profiles, averaged over words. Because the
+anchors fix the frame, the measure does not depend on rotations, reflections, translations or a global scaling of
+either space; it belongs to the family of representational similarity analysis and relative representations
+\citep{laakso2000content,kriegeskorte2008rsa,moschella2023relative}.
+
+Raw similarities are hard to read, so we place each on a scale between two references, layer by layer. The
+\emph{ceiling} is the similarity between controls of different seeds; the \emph{floor} is the similarity between
+the untrained twin and a control. A model's damage is
+\begin{equation}
+  \text{damage} \;=\; 1 - \frac{r - r_{\text{floor}}}{r_{\text{ceiling}} - r_{\text{floor}}},
+\end{equation}
+so $0$ means ``as close to the control as another seed'', the same reference that \citet{ding2021grounding} use to
+call a change detectable, and $1$ means ``as far as an untrained model''. Every comparison is made across seeds
+(condition of seed $s$ against control of seed $s' \neq s$), which gives six pairs per condition and three ceiling
+pairs.
+
+We apply this measure in three places: to the rows of the degraded table itself (for words that are a single
+token), to the hidden states of layers 1--6 (averaged; the per-layer curves are in Section~\ref{sec:depth}), and to
+the output distributions, replacing distances with Jensen--Shannon divergences (Section~\ref{sec:js}). Before
+using the measure on these models we checked it on small networks trained to grok modular addition, whose internal
+structure is known \citep{power2022grokking,nanda2023progress}: it passed all twelve checks
+(Appendix~\ref{app:positive}).
+
+\paragraph{Criteria.}
+In structure, a condition is \emph{outside} the control when all six of its pairs lie beyond all three ceiling
+pairs. In loss, it is outside when its three per-seed differences from the control have the same sign and their mean
+exceeds the largest difference between two controls ($0.0023$ \bpc{}). Two conditions are compared the same way:
+their six pairs against each other in structure, their three per-seed differences in loss. They form a
+\emph{robust inversion} when the loss separates them in one direction and the structure in the other, with the mean
+over layers and the worst layer agreeing. The six pairs of a condition are not independent: each model enters two of
+them, and the controls enter every pair and the ceiling. Complete separation is therefore a requirement of
+consistency across seeds, not a significance test.
+% ===================================================================================================================
+
+\section{The loss registers every degradation}\label{sec:sees}
+
+Every degradation in Table~\ref{tab:conditions} moves the loss beyond the seed noise. Seven of them cost loss: the
+smallest effect, halving the input learning rate, costs $+0.008$ \bpc{}, about three times the noise; the largest,
+the output table, costs $+0.53$ (Table~\ref{tab:gen}). The eighth, both tables frozen, lowers it, by $0.023$ \bpc{}
+in all three seeds. It starts from the control's trained tables, so it is a head start more than a degradation,
+which is why it stays out of the claims. The loss is a fine detector. It is never silent about a degradation, so the question this
+paper asks is not whether the loss sees the damage but whether it \emph{ranks} it as the internal structure does.
+
+% ===================================================================================================================
+\section{The loss and the structure rank the two tables in opposite orders}\label{sec:inversion}
+
+Degrading the input table (\degin) and degrading the output table (\degout) apply the same intervention to the two
+ends of the network: the table is trained with a 2-bit mantissa, re-truncated after every step, while everything
+else is left intact. The loss ranks the two clearly. \degout{} costs $+0.53$ \bpc{} over the control
+($0.525$--$0.532$ across the three seeds) and \degin{} costs $+0.36$ ($0.355$--$0.372$). The gap between them is
+about seventy times the seed-to-seed noise of the loss. The internal structure ranks them the other way.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_inversion.pdf}
+  \caption{\textbf{The input/output inversion.} Each point is one cross-seed pair (degraded model of seed $s$
+  against the control of seed $s' \neq s$); the $x$ coordinate is the loss cost of seed $s$. Structural damage is
+  $0$ when the model is as similar to the control as another control seed is, and $1$ when it is as dissimilar as
+  an untrained model. Grey points: the three pairs of controls (noise ceiling), in (a) once for each table.
+  (a) Each degradation measured at the table it degraded. (b) The hidden states of layers 1--6.
+  In both readings the degradation that costs more loss is the one that damages the structure less.}
+  \label{fig:inversion}
+\end{figure}
+
+Figure~\ref{fig:inversion}a measures each degradation where it was applied: the structure of the degraded table
+compared with the same table in the control of another seed. The input table of \degin{} loses $0.82$ of its
+structure (the six cross-seed pairs range from $0.79$ to $0.85$). The output table of \degout{} loses $0.29$
+($0.28$--$0.30$). The two clouds do not overlap, and in every pair the order is the reverse of the loss's.
+
+We lead with this reading on purpose. Every hidden layer we measure sits upstream of the output table, so a
+comparison made only on the hidden states would measure \degin{} at the place it was damaged and \degout{} only
+through what its damage did to training. That asymmetry would favour the inversion. Measuring each table at its
+own site removes it, and the inversion remains.
+
+The hidden states (Figure~\ref{fig:inversion}b) show how far the input-side damage travels into the network.
+Averaged over layers 1--6, \degin{} loses $0.81$ and \degout{} $0.25$. The value for \degout{} is not zero: a
+degraded output table also reshapes, through training, the body that feeds it, just much less than a degraded input
+table does. Section~\ref{sec:depth} follows this damage layer by layer.
+
+\paragraph{Robustness.}
+A reader may suspect the result belongs to our similarity measure rather than to the models. In the hidden-state
+reading the inversion survives linear CKA \citep{kornblith2019cka} ($0.62$ for \degin{} against $0.11$ for
+\degout{}) and per-dimension standardisation, which removes the dominance of a few large dimensions
+\citep{timkey2021bark} ($0.84$ against $0.27$). It also survives reading a word from its last token or from the mean
+over its tokens. The full table is in Appendix~\ref{app:robust}.
+
+\paragraph{Other inversions.}
+Two more pairs meet the criterion in the hidden-state reading. Collapsing the vocabulary costs more loss than
+freezing the input table at its random initialisation ($+0.024$ to $+0.036$ \bpc{} more, measured on the words the
+collapse left intact), yet it damages the structure of those words less ($0.04$ against $0.33$, both on the roughly 660 words the collapse
+left intact in each seed). This inversion holds in every hidden-state reading (three measures, two readouts;
+Appendix~\ref{app:robust}) and at the input table; at the output table and in the output distribution the two do
+not separate in structure. The output table against the frozen random input also meets the criterion, but on weaker
+ground. The frozen table's damage is concentrated in layers 0--2 ($1.11$ at layer 1), before the body rebuilds the
+structure \citep{bochkov2025frozen}, and there it lifts both the average and the worst layer; from layer 3 on, the
+output table damages more, which is the loss's order. With standardised dimensions it becomes local. We report it
+as fragile.
+
+\paragraph{What is, and is not, surprising.}
+That the output table is the more expensive end in loss is expected. An error there reaches the softmax with no
+normalisation or residual path in between \citep{kocabay2026archead}, and the output matrix acts as an embedding of
+its own \citep{press2017output}. The loss does not tell us that the cheaper end is the more damaging one inside. Our
+interpretation, which we offer as such, is that damage at the output is paid directly in loss, while damage at the
+input reaches the loss only through the body, which adapts to it during training (Section~\ref{sec:depth}). The
+same intervention therefore has a price that depends on where it is measured, and the loss measures it at one end.
+% ===================================================================================================================
+
+% ===================================================================================================================
+\section{Where the decoupling lives}\label{sec:where}
+
+If the loss and the structure disagree, the disagreement has to live somewhere. We look in three places: along the
+depth of the network, in the structure of its output distribution, and in what it writes when left to generate.
+
+\subsection{Inside the network, flattening with depth}\label{sec:depth}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_profundidad.pdf}
+  \caption{\textbf{Depth.} (a) Structural damage per layer for the two table degradations; thin lines are the six
+  cross-seed pairs, thick lines their mean. The input-side damage is near total in the first layers and fades with
+  depth until it meets the output-side damage at the last layer. (b) Rank correlation, across the five conditions
+  of the BPE family, between the loss cost and the damage at each layer. The order of the damage approaches the
+  order of the loss as one moves toward the output.}
+  \label{fig:depth}
+\end{figure}
+
+Figure~\ref{fig:depth}a follows the damage of the two table degradations layer by layer. The input-side damage of
+\degin{} is near total in the embeddings and the first three layers ($0.96$, $1.01$, $0.97$, $0.94$). It then
+fades: $0.81$ at layer 4, $0.49$ at layer 6 and $0.18$ at layer 8. The output-side damage of \degout{} stays low and
+roughly flat, between $0.12$ and $0.33$. The two meet at the top. At layers 7 and 8 the six pairs of the two conditions overlap: the
+order of the means turns at layer 7 ($0.32$ against $0.33$) and turns back at layer 8 ($0.18$ against $0.16$), and
+neither is a separation. The inversion is clear through layers 1--6 and becomes a tie at the top; it does not
+reverse. The six pairs follow the same path, so this is not an average hiding disagreement.
+
+The same pattern holds across all conditions of the BPE family. Figure~\ref{fig:depth}b shows, at each layer, the
+rank correlation between the loss cost of the five conditions and their damage at that layer. It rises from $+0.1$
+in the embeddings to $+0.6$ at layer 3, $+0.8$ in layers 4--6, and $+0.9$ in the last two. Toward the output, the
+network orders its damage as the loss does. With five conditions these correlations describe a trend and do not
+test it. They are identical whether a word is read from its last token or from the mean of its tokens. We leave the
+segmentation conditions out of this analysis because their depth profile changes with that readout
+(Section~\ref{sec:nothold}).
+
+We call this \emph{recovery with depth}, and we keep it apart from two phenomena often called self-repair. One is the
+compensation that later components provide when an earlier one is ablated in a trained model
+\citep{mcgrath2023hydra,rushing2024selfrepair}. The other is the robustness of the middle layers to deletion or
+reordering, with the early and final layers being the fragile ones \citep{lad2025stages}. Ours is different: the
+network is trained from the start with a permanently degraded input and learns to rebuild, in its later layers,
+much of the structure that the control has. The frozen random input table shows the same thing in its own way. Its
+damage is total in layers 0--1 ($1.02$, $1.11$) and drops to $0.34$ at layer 2 and $0.01$ at layer 8. This also
+explains why we see the damage recede with depth while post-training quantization sees errors accumulate with depth
+\citep{arai2025qep}. Our damage is localized in one table and present throughout training, so the layers after it
+can adapt; quantization perturbs every layer of a network that has already finished learning. We offer this
+explanation as an inference, not a result.
+
+The reading that follows is simple. The loss is computed at the output end, after the body of the network has
+absorbed what it can. What the body repairs, the loss does not see.
+
+\subsection{Not in the output distribution}\label{sec:js}
+
+Our third reading compares the relational structure of the output distributions: for each word, the profile of
+Jensen--Shannon divergences between its predictive distribution and those of the anchors. This reading sits closest
+to the loss, and it shows no inversion at all. The conditions that cost little loss barely move it (collapse
+$0.006$, frozen random input $0.004$, input learning rate halved $0.000$), even the frozen random input, which
+carries a damage of $0.33$ in the hidden layers. The two table degradations move it by similar amounts (\degin{}
+$0.16$, \degout{} $0.18$), which the criterion does not separate. Damage that is present inside does not reach the structure of what
+the network predicts. One caveat: this reading compares the
+\emph{pattern} of divergences, not their level, so a global sharpening or flattening of the predictions would not
+show in it.
+
+\subsection{Not in free generation}\label{sec:gen}
+
+\begin{table}[t]
+  \centering
+  \small
+  \input{../results/figuras/tabla_circuito.tex}
+  \caption{\textbf{Loss, internal damage and free generation.} Conditions ordered by loss cost. Generation cost:
+  bits per character of 1{,}000-character samples ($T=1$) when read by control models of other seeds, minus the
+  same for the control's own samples. Real words: fraction of generated words that occur in the training text.
+  Generation follows the loss column, not the damage column; the collapse is the exception (Section~\ref{sec:nothold}).}
+  \label{tab:gen}
+\end{table}
+
+Training with the true context and generating from one's own output are different regimes
+\citep{bengio2015scheduled,ranzato2016sequence}. We asked whether the internal damage the loss misses comes back
+when the model has to live with its own context. If it did, generation would follow the internal damage, and
+\degin{} would generate worse than \degout{} despite its lower loss.
+
+\textbf{It does not.} Each model wrote two samples of 1{,}000 characters ($T=1$, no truncation of the
+distribution) for each of 100 prompts from the validation text, and control models of the other seeds read the
+samples, measuring bits per character in windows of 200 characters. Table~\ref{tab:gen} shows the result.
+\degout{} generates far worse than \degin{} ($+1.01$ against $+0.53$ \bpc{} over the control's own samples) in all
+three seeds. Across the seven conditions, the generation cost tracks the loss (Spearman $\rho = +0.61$) and not the
+internal damage ($\rho = -0.07$). The only exception is the collapse, which we discuss in Section~\ref{sec:nothold}.
+
+We also looked for the mechanism that would bring the damage back: errors that feed back and grow along the sample. We did not
+find it. No condition degrades faster than the control from the first window to the last beyond the seed-to-seed
+spread (Appendix~\ref{app:gen}). This agrees with reports that language models recover from their own distortions
+\citep{he2021exposure}, and is in tension with work that finds error accumulation that perplexity does not capture
+\citep{arora2022exposure}. Our measure does not settle that question: the model is small, and at $T=1$ even the
+control's samples sit far from human text when read by another control ($1.60$ against $1.19$ \bpc{}), which could
+hide a subtle accumulation.
+
+Taken together, the three readings point the same way. What the model does (its loss, the structure of its
+predictions, the text it writes) agrees with itself and disagrees with what the model is inside. The network hides
+its internal damage from every behavioural measure we tried.
+% ===================================================================================================================
+
+% ===================================================================================================================
+\section{What did not hold}\label{sec:nothold}
+
+This study began with a sentence from earlier exploratory work: in the four kinds of modified models we had looked
+at, the loss and the internal structure seemed to tell different stories. Those observations came from single
+seeds, without a noise reference on either axis and with an earlier version of the similarity measure. This paper
+rebuilt all four from scratch with three seeds, one training recipe and a calibrated instrument.
+Table~\ref{tab:nothold} shows what became of each.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{L{2.6cm}L{3.6cm}L{4.6cm}L{2.4cm}}
+    \toprule
+    degradation & earlier impression (one seed, uncalibrated) & this paper (three seeds, calibrated) & verdict \\
+    \midrule
+    input vs output table & the two tables dissociate in opposite directions & robust inversion at the tables and in every
+      hidden-state reading (Section~\ref{sec:inversion}); the output distribution does not separate them & confirmed \\
+    vocabulary collapse & small loss cost, broken generation & small loss cost and intact surviving words; broken
+      generation, from its first window & transformed \\
+    input learning rate halved & control-like loss, different structure & control-like in both ($+0.008$ \bpc{},
+      damage $0.03$) & did not replicate \\
+    trigram segmentation & the shifted grid decouples loss from structure & both grids couple; the structure
+      depends on how a word is read & did not hold \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{The four original impressions, re-measured.} Of the four, one is confirmed and strengthened, one
+  is transformed, and two did not survive calibration.}
+  \label{tab:nothold}
+\end{table}
+
+\paragraph{The collapse, resolved.}
+The collapse is where this work started: heavy collapse barely moved the loss while generation broke. The new data
+reproduce both halves of the observation and change its explanation. During its own training the collapsed model
+reports a loss only about $0.04$ \bpc{} above the control's. That loss, however, is computed against the collapsed
+vocabulary, in which every merged token has been replaced by its representative. Against real text the model
+assigns zero probability to the merged tokens, so its loss there is not small but infinite. On the words the
+collapse left intact, both the loss cost ($+0.056$) and the structural damage ($0.04$) are small: the network routes
+around the loss of identity and leaves the rest of its vocabulary nearly untouched. Generation, by contrast, is
+judged against real text. The collapsed model writes representatives where merged words should go; only 78\% of the
+words it writes occur in the training text, against 96\% for the control, and its samples are already at $2.68$
+\bpc{} in the first window, against $1.57$ for the control (Table~\ref{tab:gen}). Nothing accumulates: the damage is
+there from the start. The blindness of the loss was not about teacher forcing. It was about what the loss was
+measured against.
+
+\paragraph{The input learning rate.}
+Halving the learning rate of the input table was the founding result of our earlier freezing experiments: a model
+with the control's loss and a different structure. Here it is indistinguishable from the control in structure (damage
+$0.03$) and nearly so in loss ($+0.008$ \bpc{}, three times the seed noise but uneven across seeds: $0.011$, $0.010$,
+$0.002$). We cannot say whether the earlier result came from seed noise, from the earlier recipe or from the earlier
+measure; re-running the earlier measure on these models would separate the last option, and we leave it for later.
+
+\paragraph{Segmentation.}
+The two trigram vocabularies, one restarting its grid at every word and one shifting it freely, were expected to
+dissociate loss and structure. Both couple instead: the condition that costs more loss also damages more. Two
+further problems make this arm the weakest of the four. First, its structural profile depends on how a word is read.
+A word spans about three trigram tokens; reading it from its last token or from the mean of its tokens changes the
+damage of the reset vocabulary in the middle layers from $0.2$--$0.3$ to about $0.5$, and with CKA it turns the pair
+verdict from aligned to undetermined. This is not surprising, since about a quarter of multi-token words cannot be decoded from
+their last token alone \citep{kaplan2025tokens}, but it means neither readout can be trusted on its own. Second,
+with the same number of training steps these models saw fewer characters of text than the BPE models (1.32 and 1.50
+passes over their data, against 2.20; means over seeds), so part of their loss cost against the control is less reading, not a worse
+vocabulary. Compared at an equal number of characters seen, the reset vocabulary is still cheaper than the shifted
+one ($1.341$ against $1.457$ \bpc{}, means over seeds). We keep the arm in the paper and out of its claims.
+
+% ===================================================================================================================
+
+% ===================================================================================================================
+\section{Limitations}\label{sec:limits}
+
+\paragraph{One small model.}
+Everything here comes from one architecture at one size (82M parameters), one training recipe, one English
+dataset and three seeds per condition. We do not know whether the inversion holds in larger models, with tied
+tables, or with other data. The seed-to-seed reference controls for noise within this setting, not for the setting
+itself.
+
+\paragraph{Few conditions.}
+The main family has five conditions, so the depth correlations in Section~\ref{sec:depth} and the generation
+correlations in Section~\ref{sec:gen} describe trends and cannot test them. The pairwise inversions rest on more
+evidence: six cross-seed pairs and three seeds each, with no overlap in the central case.
+
+\paragraph{One strength per degradation.}
+Each degradation was applied at a single strength. The two tables received the same intervention, which makes their
+comparison fair, but we did not vary the number of mantissa bits. A dose--response curve would show whether the
+inversion holds at every strength or only in a range, and where, if anywhere, the two curves cross.
+
+\paragraph{One family of similarity measures.}
+Our measure compares profiles of distances to anchors. The central inversion survives linear CKA and per-dimension
+standardisation, but we did not test other families such as Procrustes distance or nearest-neighbour overlap, and
+\citet{ding2021grounding} show that similarity measures can disagree with each other. We also measure only words that
+occur at least ten times in the validation text and are written in lowercase letters, and the result for words
+split into several tokens depends on how they are read; this is why the segmentation conditions are left out of the
+claims.
+
+\paragraph{Analyses added after looking.}
+Some analyses were added after seeing the first results: the depth correlations (Figure~\ref{fig:depth}b), the
+robustness checks, the mean-over-tokens readout, and the removal of the cut-off last word in the generation windows.
+Each was motivated by something we saw in the data. The mean-over-tokens readout and the CKA and standardisation
+checks went against us where they could: they removed the segmentation arm from the claims and left the central
+result as it was.
+
+\paragraph{Interpretation, not mechanism.}
+We say that the network repairs input-side damage with depth during training, and that the loss misses it because
+it is read at the output. We have not tested this causally: we did not, for instance, block the adaptation of the
+later layers to see whether the damage would then reach the loss. The account fits the data we have, and other
+accounts may fit it too.
+
+\paragraph{Generation.}
+Our generation measure is the text's bits per character as judged by other controls. At this model size and
+$T=1$, even the control's own samples are far from human text, and 1{,}000 characters may be too short to reveal a
+slow accumulation of errors. A finding of no accumulation here is weak evidence that none exists.
+% ===================================================================================================================
+
+\section{Conclusion}\label{sec:conclusion}
+
+In this setting the loss is a faithful detector of harm and an unfaithful ranker of it. Every degradation we
+applied moved the loss beyond its seed noise, but the order in which the loss placed them was not the order of the
+damage inside. The clearest case is the one with the simplest reading: the same intervention, applied to the two
+ends of the network, is expensive in loss at the output and expensive in structure at the input. Damage at the
+output reaches the softmax directly and is paid in loss. Damage at the input reaches the loss only through the body
+of the network, which rebuilds much of the structure layer by layer and hides the rest from the three behavioural
+measures we tried: its loss, the structure of its predictions, and the text it writes.
+
+Comparing interventions by their loss therefore says how much they cost where the loss is read, not how much they
+changed the network. When the internal state of a model matters (for interpretability, for reuse of its
+representations, or for further training) the loss alone is not enough to tell two interventions apart. Whether
+this holds beyond one small model, at other strengths of degradation and under other measures is the obvious next
+question, and the one this paper cannot answer.
+
+\section*{Acknowledgments}
+The analysis code and the drafting of this paper were assisted by Claude (Anthropic). All experiments, results and
+claims were checked by the author, who takes full responsibility for them.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Positive control of the instrument}\label{app:positive}
+
+Before applying the similarity measure to the language models we checked that it reads structure that is known to
+be there and does not invent structure that is not. The test bed is a small transformer (two blocks, width 256,
+four heads, no LayerNorm, untied tables; about 1.6M parameters) trained on 30\% of the table of $a + b \bmod 113$
+with AdamW and weight decay $1.0$ until it grokked \citep{power2022grokking}, with three seeds. Grokked networks of this kind represent
+the numbers on a few circles of known frequencies \citep{nanda2023progress}, which gives a planted ground truth: the
+``clock'' of each network, in the terminology of \citet{zhong2023clock}. We set twelve checks, each with a pass
+threshold, and all twelve passed (Table~\ref{tab:positive}).
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{L{9.2cm}rl}
+    \toprule
+    check & $r$ & pass if \\
+    \midrule
+    input table of a grokked network vs its clock & $+0.971$ & $\geq 0.80$ \\
+    \quad \ldots vs a straight line (frequency 1) & $-0.054$ & $|r| < 0.20$ \\
+    untrained network vs the clock & $+0.009$ & $|r| < 0.20$ \\
+    network still memorising (step 500) vs the clock & $+0.122$ & $< 0.50$ \\
+    permuted pairing (sanity floor) & $-0.006$ & $|r| < 0.10$ \\
+    hidden states, block 2, unit = the sum, vs the clock of the sum & $+0.904$ & $\geq 0.80$ \\
+    hidden states, block 1, unit = $b$, vs the clock of $b$ & $+0.898$ & $\geq 0.50$ \\
+    hidden states, block 2, unit = $a$, vs the clock of $a$ & $+0.550$ & below the sum's \\
+    output JS, unseen pairs, vs ``same sum'' & $+1.000$ & $\geq 0.90$ \\
+    \quad \ldots network still memorising & $+0.084$ & $< 0.50$ \\
+    input tables of grokked networks across seeds (3 pairs) & $-0.03$ to $+0.19$ & $|r| < 0.30$ \\
+    output JS of grokked networks across seeds (3 pairs) & $+0.99$ to $+1.00$ & $\geq 0.90$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Positive control: twelve checks, all passed.}
+  \label{tab:positive}
+\end{table}
+
+The last two rows carry a warning that shaped the main study. Grokked networks with different seeds chose
+different clock frequencies: their geometry is unrelated ($r \approx 0$) while their function is identical (output
+JS $\approx 1$). Low geometric similarity between two models therefore does not by itself mean different function.
+This is why every damage value in the paper is placed against the similarity between controls of different seeds,
+measured directly, rather than against an ideal of $1$.
+
+\section{Robustness and all conditions}\label{app:robust}
+
+Table~\ref{tab:robust} gives the verdict of each pair of interest in the hidden-state reading under three similarity
+measures and two ways of reading a multi-token word. The two firm inversions hold in all five cells. The output
+table against the frozen random input becomes local with standardised dimensions. The segmentation pair is aligned
+or undetermined, never inverted. Figure~\ref{fig:plane} places all eight conditions on the two axes.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{L{4.6cm}ccccc}
+    \toprule
+    & \multicolumn{3}{c}{last token} & \multicolumn{2}{c}{mean over tokens} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+    pair & ours & CKA & standardised & ours & CKA \\
+    \midrule
+    input table | output table & robust & robust & robust & robust & robust \\
+    collapse | frozen random input & robust & robust & robust & robust & robust \\
+    output table | frozen random input & robust & robust & local & robust & robust \\
+    input table | frozen random input & local & aligned & none & local & aligned \\
+    trigrams, reset | shifted & aligned & aligned & aligned & aligned & none \\
+    \midrule
+    damage, input table & 0.81 & 0.62 & 0.84 & 0.84 & 0.62 \\
+    damage, output table & 0.25 & 0.11 & 0.27 & 0.26 & 0.12 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Verdicts in the hidden-state reading (layers 1--6). ``robust'': inversion with mean and worst layer
+  agreeing; ``local'': they disagree; ``aligned'': loss and structure order the pair the same way; ``none'': the
+  structure does not separate the pair.}
+  \label{tab:robust}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig3_plano.pdf}
+  \caption{All conditions on the two axes: mean and range over the six cross-seed pairs. Hidden-state reading,
+  last token. The horizontal axis is linear near zero and logarithmic beyond $\pm 0.003$. *Both frozen starts from
+  the control's own trained tables and is excluded from the claims.}
+  \label{fig:plane}
+\end{figure}
+
+\section{Free generation}\label{app:gen}
+
+\paragraph{Procedure.} The prompts are the first 200 characters (cut back to a word boundary) of 100 validation
+documents. Each model writes two samples per prompt at temperature $1$ with no truncation of the distribution, each
+until it has 1{,}000 characters. All models use the same two random streams. Each sample is then read, with its
+prompt as context, by the two control models whose seed differs from the writer's, and its bits per character are
+computed in five windows of 200 characters. The real continuations of the same documents, read by the three
+controls, give the human reference.
+
+\paragraph{A correction made after looking.} In the first pass every curve, including the human one, rose in the
+last window. The cause was the cut at exactly 1{,}000 characters, which leaves a fragment of a word at the end that
+the readers find very unlikely. We removed the cut-off word and recomputed. The human last window fell from $1.27$
+to $1.23$ \bpc{}, the slopes halved, and no verdict changed. Both versions are in the code release.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figA_circuito.pdf}
+  \caption{Bits per character of the generated text, by position, read by control models of other seeds. Bands:
+  range over the three writer seeds. No condition rises faster than the control.}
+  \label{fig:gen}
+\end{figure}
+
+\paragraph{Samples.} The first 200 characters of the first sample for one prompt, seed 42. Because all models
+sample with the same random stream, some words recur across conditions.
+
+\begin{quote}\small
+\noindent\textit{Prompt (end):} ``\ldots nown for both its versatility and health benefits. / Available in both whole and ground forms, flaxseed is easy to add to a variety of different dishes, including''
+
+\noindent\textbf{control:} `` whole tree greens, salad dressings, potatoes, starving, and guitars and stews. / Acai may also be a supportive seed that can be eaten in supermarkets or prone to throwing down to genetic potential. Her\ldots''
+
+\noindent\textbf{input table (\degin):} `` size and tension. They can be attributed to the symbol or hospt (same) or shuedding / which exposes additional wildlifeican. This natural form ofuffleed is found in the sea documents part of the flat\ldots''
+
+\noindent\textbf{output table (\degout):} `` size,onds, payment oil,harCheck, and star hosp educ Solomon, what youduate in birth are and what you may physician oricanroposacversiononin and ttarfather’san documents. These to genetic potentials a\ldots''
+
+\noindent\textbf{collapse (0.9):} `` whole Greeks stuff Jupiter salad viewing headaches tell sweet foodsiley prepare headaches aromas tell por tell beans headaches Britain Certain lear global from additional contin tea Besides67comes Am\ldots''
+\end{quote}
+
+\end{document}

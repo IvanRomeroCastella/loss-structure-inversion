@@ -1,0 +1,8 @@
+torch>=2.6
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+tokenizers>=0.20
+# The training text is streamed from FineWeb-Edu. datasets 3.6.0 reproduces the paper's text exactly
+# (checked against assets/corpus_text_sha256.json); other versions may stream a different order.
+datasets==3.6.0

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "deg_ent_s43.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:20:14.290264Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "deg_ent_s43",
+    "modelo_fuente": "<repo>/runs/deg_ent_s43/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "cb4975f012fe7baecbf4308a782f674121f064b6b8c4fe03c68e6b66053fc8ef",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260367
+}

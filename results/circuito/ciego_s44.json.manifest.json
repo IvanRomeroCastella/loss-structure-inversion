@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "ciego_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:53:03.621660Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "ciego_s44",
+    "modelo_fuente": "<repo>/runs/ciego_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "ab3fec42f4f7372e3dfe998cd29e9c21d804fac6868086445abf0cd8f8d87e8e",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260482
+}

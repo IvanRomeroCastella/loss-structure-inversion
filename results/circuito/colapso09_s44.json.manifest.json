@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "colapso09_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:43:36.715968Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "colapso09_s44",
+    "modelo_fuente": "<repo>/runs/colapso09_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "aae6c71ad7cdc4912b751895420e8814c640134c929a4dc3dcfdec46480abf2f",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 270745
+}

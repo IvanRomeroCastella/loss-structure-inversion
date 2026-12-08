@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "ambas_congel_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:55:28.651145Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "ambas_congel_s44",
+    "modelo_fuente": "<repo>/runs/ambas_congel_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "4ba564c9287083dbcb7443df09e4b79787cf48d64683be7c6dd97a9d50c272c7",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260323
+}

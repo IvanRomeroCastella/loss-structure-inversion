@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "control_s44.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:42:00.441855Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "control_s44",
+    "modelo_fuente": "<repo>/runs/control_s44/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "6a263e78aa4bd7ec81e640a5264c68a751bd1eef589272ba95efb793bed6ad90",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260289
+}

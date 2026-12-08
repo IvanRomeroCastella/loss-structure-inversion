@@ -1,0 +1,84 @@
+{
+ "caracteres_vistos": {
+  "42": {
+   "chars_por_token": {
+    "reset": 2.556229132784883,
+    "corrido": 2.90564724083016
+   },
+   "paso_equivalente_corrido": 26392.35517166104,
+   "bpc_reset_30000": 1.3398699140389894,
+   "bpc_corrido_equivalente": 1.4545953367610749,
+   "bpc_corrido_30000": 1.4402817620955524
+  },
+  "43": {
+   "chars_por_token": {
+    "reset": 2.557724091409785,
+    "corrido": 2.907574700968411
+   },
+   "paso_equivalente_corrido": 26390.284217542856,
+   "bpc_reset_30000": 1.3401955086978463,
+   "bpc_corrido_equivalente": 1.4582352376521743,
+   "bpc_corrido_30000": 1.4442167673325619
+  },
+  "44": {
+   "chars_por_token": {
+    "reset": 2.555511836736539,
+    "corrido": 2.904709220085219
+   },
+   "paso_equivalente_corrido": 26393.469808260856,
+   "bpc_reset_30000": 1.3421305015875942,
+   "bpc_corrido_equivalente": 1.4567278864671545,
+   "bpc_corrido_30000": 1.4420555397621653
+  },
+  "veredicto": "fuera",
+  "deltas": [
+   -0.11472542272208552,
+   -0.11803972895432802,
+   -0.11459738487956028
+  ],
+  "media_bpc_reset_30000": 1.34073197477481,
+  "media_bpc_corrido_equivalente": 1.4565194869601346,
+  "media_bpc_corrido_30000": 1.4421846897300934
+ },
+ "pasadas": {
+  "42": {
+   "bpe": 2.2316758288177145,
+   "reset": 1.3378469190546598,
+   "corrido": 1.52072095538997
+  },
+  "43": {
+   "bpe": 2.2037150766060445,
+   "reset": 1.3155946958301006,
+   "corrido": 1.495544365856693
+  },
+  "44": {
+   "bpe": 2.1848471550682556,
+   "reset": 1.3100542269483868,
+   "corrido": 1.4890663142801575
+  },
+  "media": {
+   "bpe": 2.206746020164005,
+   "reset": 1.321165280611049,
+   "corrido": 1.5017772118422734
+  }
+ },
+ "colapso_vocab_propio": {
+  "42": {
+   "loss_val_colapso_nats": 3.9051570534706115,
+   "loss_val_control_nats": 3.768133449554443,
+   "brecha_bpc_aprox": 0.04603458588435781
+  },
+  "43": {
+   "loss_val_colapso_nats": 3.8863860607147216,
+   "loss_val_control_nats": 3.774531030654907,
+   "brecha_bpc_aprox": 0.03757892684705811
+  },
+  "44": {
+   "loss_val_colapso_nats": 3.901480567455292,
+   "loss_val_control_nats": 3.7718928456306458,
+   "brecha_bpc_aprox": 0.04353641956129453
+  },
+  "chars_por_token_val_bpe": 4.294233782208536,
+  "media_brecha_bpc_aprox": 0.04238331076423682
+ }
+}

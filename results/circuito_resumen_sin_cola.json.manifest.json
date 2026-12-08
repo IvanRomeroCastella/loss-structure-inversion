@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "artefacto": "circuito_resumen_sin_cola.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-07T18:06:07.599178+00:00",
+  "comando": [
+    "src/circuito.py",
+    "--resumir",
+    "--sin_cola"
+  ],
+  "comando_str": "src/circuito.py --resumir --sin_cola",
+  "params": {
+    "fuente": "results/circuito_bpc_sin_cola.json"
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "0068980a769c2f552ff65b5d25486dd2e890f1fb964b57f1d53a869cdf96ad94",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 17438
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "artefacto": "deg_sal_s43.json",
+  "generado_por": "circuito.py",
+  "fecha_utc": "2026-12-01T18:22:32.073551Z",
+  "comando": [
+    "circuito.py",
+    "--gpu",
+    "--generar"
+  ],
+  "comando_str": "circuito.py --gpu --generar",
+  "params": {
+    "nombre": "deg_sal_s43",
+    "modelo_fuente": "<repo>/runs/deg_sal_s43/ckpt_paso0030000.pt",
+    "N_GEN": 1000,
+    "T": 1.0,
+    "semillas_muestra": [
+      0,
+      1
+    ]
+  },
+  "fuentes": [],
+  "algun_fallback": false,
+  "artefacto_hash_sha256": "174c44927b6f56b1c255c52cbf6a0509f30a8ee0bc613943a6de74abc9cc633a",
+  "artefacto_hash_completo": true,
+  "artefacto_size_bytes": 260484
+}
